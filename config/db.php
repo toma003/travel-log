@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $host = "localhost";
-$dbname = "travel-log-db";
+$dbname = "travel_log_db";
 $username = "root";
 $password = "";
 
