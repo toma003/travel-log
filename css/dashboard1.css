@@ -270,7 +270,8 @@ body.dashboard-body {
 }
 
 /* Filter Pills & Inline "+ Add Vibe" */
-.tag-filter-list {
+.tag-filter-list,
+.rating-filter-list {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
@@ -399,7 +400,7 @@ body.dashboard-body {
     cursor: pointer;
 }
 
-/*  WIDE PERSONAL JOURNAL WELCOME BANNER */
+/* WIDE PERSONAL JOURNAL WELCOME BANNER */
 .welcome-banner {
     background-color: #1F5C3B;
     background-image: linear-gradient(135deg, #226340 0%, #194D31 100%);
@@ -466,7 +467,7 @@ body.dashboard-body {
     font-weight: 500;
 }
 
-/*  MAIN CONTENT: MAP & MEMORY CARDS */
+/* MAIN CONTENT: MAP & MEMORY CARDS */
 .dash-main {
     display: flex;
     flex-direction: column;
@@ -656,6 +657,35 @@ body.dashboard-body {
     transform: scale(1.04);
 }
 
+/* Frosted Rating Pill on Card Image */
+.card-rating-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(6px);
+    color: var(--text-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.22rem 0.6rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(227, 222, 209, 0.8);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card-rating-badge .star-filled {
+    color: #D97706;
+    letter-spacing: 1px;
+    font-size: 0.78rem;
+}
+
+.card-rating-badge .star-empty {
+    color: #D1D5DB;
+}
+
 .card-photo-count {
     position: absolute;
     bottom: 10px;
@@ -721,11 +751,63 @@ body.dashboard-body {
     margin-bottom: 0.55rem;
 }
 
+/* Date + Inline Stars Row */
+.card-meta-line {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.65rem;
+}
+
 .card-date-text {
     display: block;
     font-size: 0.78rem;
     color: var(--text-muted);
     margin-bottom: 0.65rem;
+}
+
+.card-meta-line .card-date-text {
+    margin-bottom: 0;
+}
+
+.card-inline-stars {
+    color: #D97706;
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+}
+
+.card-inline-stars .star-empty {
+    color: #D6D1C4;
+}
+
+/* Interactive Star Rating Input (For includes/memory_modal.php) */
+.star-rating-input {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+
+.star-rating-input input {
+    display: none;
+}
+
+.star-rating-input label {
+    font-size: 1.65rem;
+    color: #D6D1C4;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+    line-height: 1;
+}
+
+.star-rating-input label:hover,
+.star-rating-input label:hover ~ label,
+.star-rating-input input:checked ~ label {
+    color: #D97706;
+}
+
+.star-rating-input label:hover {
+    transform: scale(1.12);
 }
 
 /* Three-Dot More Menu */
@@ -865,7 +947,7 @@ body.dashboard-body {
     color: var(--green-primary);
 }
 
-/*  EMPTY STATE & UTILITIES */
+/* EMPTY STATE & UTILITIES */
 .empty-state {
     text-align: center;
     background: var(--bg-surface);
@@ -895,7 +977,7 @@ body.dashboard-body {
     display: none !important;
 }
 
-/*  RESPONSIVE */
+/* RESPONSIVE */
 @media (max-width: 960px) {
     .dash-container {
         grid-template-columns: 1fr;
@@ -925,4 +1007,101 @@ body.dashboard-body {
         width: 100%;
         height: 190px;
     }
+}
+
+/* ==========================================================
+   PROFESSIONAL ACCOUNT DROPDOWN MENU
+   ========================================================== */
+.account-dropdown-wrap {
+    position: relative;
+}
+
+.account-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 0.22rem 0.55rem 0.22rem 0.25rem;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.account-trigger:hover {
+    background: var(--bg-parchment);
+    border-color: var(--green-primary);
+}
+
+.account-chevron {
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+}
+
+.account-trigger[aria-expanded="true"] .account-chevron {
+    transform: rotate(180deg);
+}
+
+.account-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 220px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(20, 26, 22, 0.14);
+    padding: 0.45rem;
+    z-index: 1200;
+}
+
+.account-menu.hidden {
+    display: none;
+}
+
+.account-menu-header {
+    padding: 0.55rem 0.75rem;
+}
+
+.account-menu-header strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.account-menu-header span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.account-menu-divider {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 0.35rem 0;
+}
+
+.account-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.account-menu-item:hover {
+    background: var(--bg-parchment);
+}
+
+.account-menu-item.danger {
+    color: #B42318;
+}
+
+.account-menu-item.danger:hover {
+    background: #FEF3F2;
 }

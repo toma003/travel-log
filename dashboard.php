@@ -29,50 +29,33 @@ $user_name = $_SESSION['user_name'] ?? 'Explorer';
 
     <!-- Your Project Stylesheets -->
     <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/dashboard.css?v=7">
-    <link rel="stylesheet" href="css/modal.css?v=2">
+    <link rel="stylesheet" href="css/dashboard/layout.css?v=1">
+    <link rel="stylesheet" href="css/dashboard/sidebar.css?v=1">
+    <link rel="stylesheet" href="css/dashboard/banner.css?v=1">
+    <link rel="stylesheet" href="css/dashboard/map.css?v=1">
+    <link rel="stylesheet" href="css/dashboard/memories.css?v=1">
+    <link rel="stylesheet" href="css/app_navbar.css?v=1">
+    <link rel="stylesheet" href="css/modal.css?v=4">
+    <link rel="stylesheet" href="css/memory_modal.css?v=3">
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="css/warning_banner.css?v=1">
+    <link rel="stylesheet" href="css/responsive.css?v=2">
+    
 </head>
 
 <body class="dashboard-body">
 
-    <!-- top navigation bar -->
-    <header class="dash-navbar">
-        <div class="dash-nav-left">
-            <a href="dashboard.php" class="brand-logo">
-                <img src="images/logo.png" alt="Travel Log Logo" class="brand-logo-img">
-                <span class="brand-text">Travel <strong>Log</strong></span>
-            </a>
-        </div>
-
-        <div class="dash-nav-center">
-            <div class="view-switcher">
-                <button class="view-btn active" data-view="all">Journal & Map</button>
-                <button class="view-btn" data-view="cards">Memories Only</button>
-                <button class="view-btn" data-view="map">Full Map</button>
-            </div>
-        </div>
-
-        <div class="dash-nav-right">
-            <div class="search-box">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="m21 21-4.3-4.3" />
-                </svg>
-                <input type="text" id="searchInput" placeholder="Search places, stories, tags...">
-            </div>
-
-            <button class="btn-primary-green" id="openNewMemoryBtn">
-                <span>+ New Memory</span>
-            </button>
-
-            <div class="user-menu">
-                <div class="user-avatar" title="<?php echo htmlspecialchars($user_name); ?>">
-                    <?php echo strtoupper(substr($user_name, 0, 1)); ?>
-                </div>
-                <a href="logout.php" class="logout-link">Log Out</a>
-            </div>
-        </div>
-    </header>
+    <?php
+    $active_nav      = 'journal';
+    $nav_user_name   = $user_name;
+    $nav_search_id   = 'searchInput';
+    $nav_search_hint = 'Search places, stories, tags...';
+    $nav_cta_type    = 'button';
+    $nav_cta_id      = 'openNewMemoryBtn';
+    $nav_cta_label   = '+ New Memory';
+    include 'includes/app_navbar.php';
+    include 'includes/warning_banner.php';
+    ?>
 
     <!-- MAIN 2-COLUMN WORKSPACE -->
     <div class="dash-container">
@@ -141,13 +124,34 @@ $user_name = $_SESSION['user_name'] ?? 'Explorer';
                 <h3 class="sidebar-heading">Explore by vibe</h3>
                 <div class="tag-filter-list" id="tagFilterList">
                     <button class="filter-pill active" data-tag="all">All memories</button>
-                    <button class="filter-pill" data-tag="Mountains">⛰️ Mountains</button>
-                    <button class="filter-pill" data-tag="Beach">🌊 Beach</button>
-                    <button class="filter-pill" data-tag="City">🏙️ City</button>
-                    <button class="filter-pill" data-tag="Roadtrip">🚗 Roadtrip</button>
-                    <button class="filter-pill" data-tag="Food">🍜 Food</button>
-                    <button class="filter-pill" data-tag="Nature">🌿 Nature</button>
-                    <button class="filter-pill" data-tag="Photography">📷 Photography</button>
+                    <button class="filter-pill" data-tag="Mountains">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+                        Mountains
+                    </button>
+                    <button class="filter-pill" data-tag="Beach">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+                        Beach
+                    </button>
+                    <button class="filter-pill" data-tag="City">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+                        City
+                    </button>
+                    <button class="filter-pill" data-tag="Roadtrip">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                        Roadtrip
+                    </button>
+                    <button class="filter-pill" data-tag="Food">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                        Food
+                    </button>
+                    <button class="filter-pill" data-tag="Nature">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                        Nature
+                    </button>
+                    <button class="filter-pill" data-tag="Photography">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                        Photography
+                    </button>
                     <button type="button" class="filter-pill add-vibe-pill" id="openAddVibeBtn">+ Add vibe</button>
                 </div>
 
@@ -168,6 +172,17 @@ $user_name = $_SESSION['user_name'] ?? 'Explorer';
                     <option value="2025">2025</option>
                     <option value="2024">2024</option>
                 </select>
+            </div>
+
+            <!-- Minimum Rating Filter -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-heading">Minimum Rating</h3>
+                <div class="rating-filter-list" id="ratingFilterList">
+                    <button type="button" class="filter-pill active" data-rating="0">All</button>
+                    <button type="button" class="filter-pill" data-rating="5">★ 5</button>
+                    <button type="button" class="filter-pill" data-rating="4">★ 4+</button>
+                    <button type="button" class="filter-pill" data-rating="3">★ 3+</button>
+                </div>
             </div>
         </aside>
 
@@ -208,7 +223,14 @@ $user_name = $_SESSION['user_name'] ?? 'Explorer';
                         <h1 class="serif-title">Your Journey Map</h1>
                         <p class="section-subtitle">Click any pin to revisit that chapter of your travels.</p>
                     </div>
-                    <span class="pin-counter badge-soft" id="mapPinCount">0 pins dropped</span>
+                    <div class="journal-view-toolbar">
+                        <div class="view-switcher">
+                            <button class="view-btn active" data-view="all">Journal &amp; Map</button>
+                            <button class="view-btn" data-view="cards">Memories Only</button>
+                            <button class="view-btn" data-view="map">Full Map</button>
+                        </div>
+                        <span class="pin-counter badge-soft" id="mapPinCount">0 pins dropped</span>
+                    </div>
                 </div>
                 <div class="map-wrapper">
                     <!-- Empty Map State (Shown when 0 pins exist) -->
@@ -272,6 +294,13 @@ $user_name = $_SESSION['user_name'] ?? 'Explorer';
                     </div>
 
                     <div class="memories-toolbar">
+                        <!-- View Switcher visible in Memories Only mode -->
+                        <div class="view-switcher hidden" id="memoriesViewSwitcher">
+                            <button type="button" class="view-btn" data-view="all">Journal &amp; Map</button>
+                            <button type="button" class="view-btn active" data-view="cards">Memories Only</button>
+                            <button type="button" class="view-btn" data-view="map">Full Map</button>
+                        </div>
+
                         <!-- Grid / List View Switcher -->
                         <div class="layout-toggle" role="group" aria-label="Layout view">
                             <button type="button" class="layout-btn active" data-layout="grid" title="Grid View">
@@ -294,10 +323,11 @@ $user_name = $_SESSION['user_name'] ?? 'Explorer';
                             </button>
                         </div>
 
-                        <!-- 4-Way Sort Dropdown -->
+                        <!-- 5-Way Sort Dropdown -->
                         <select id="sortFilter" class="dash-select small-select">
                             <option value="newest">Newest First</option>
                             <option value="oldest">Oldest First</option>
+                            <option value="highest_rated">Highest Rated</option>
                             <option value="updated">Recently Updated</option>
                             <option value="az">A-Z (Title)</option>
                         </select>
@@ -313,10 +343,14 @@ $user_name = $_SESSION['user_name'] ?? 'Explorer';
                              data-year="2026"
                              data-date="2026-11-12"
                              data-updated="2026-11-12"
+                             data-rating="5"
                              data-title="Chasing Waterfalls Across the Border Hills">
                         <div class="card-image-wrap">
                             <img src="css/bg.jpg" alt="Misty Mountains">
-                            <span class="card-photo-count">📷 3 photos</span>
+                            <span class="card-rating-badge" title="Rated 5 out of 5">
+                                <span class="star-filled">★★★★★</span> <span class="rating-num">5.0</span>
+                            </span>
+                            <span class="card-photo-count"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> 3 photos</span>
                         </div>
                         <div class="card-body">
                             <div class="card-title-row">
@@ -337,14 +371,17 @@ $user_name = $_SESSION['user_name'] ?? 'Explorer';
                                 </svg>
                                 <span>Jaintapur, Sylhet</span>
                             </div>
-                            <span class="card-date-text">November 12, 2026</span>
+                            <div class="card-meta-line">
+                                <span class="card-date-text">November 12, 2026</span>
+                                <span class="card-inline-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                            </div>
                             <p class="card-excerpt">Watched the morning mist roll down the Meghalaya cliffs while sipping hot tea on the ridge. The sound of distant cascades echoed through the valley...</p>
 
                             <!-- Multi-Tag Pills on Card -->
                             <div class="card-tags">
-                                <span class="mini-tag">⛰️ Mountains</span>
-                                <span class="mini-tag">🌿 Nature</span>
-                                <span class="mini-tag">📷 Photography</span>
+                                <span class="mini-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg> Mountains</span>
+                                <span class="mini-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg> Nature</span>
+                                <span class="mini-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Photography</span>
                             </div>
                         </div>
                     </article>
@@ -353,7 +390,9 @@ $user_name = $_SESSION['user_name'] ?? 'Explorer';
 
                 <!-- Empty State (Hidden when memories exist) -->
                 <div class="empty-state hidden" id="emptyState">
-                    <div class="empty-icon">🧭</div>
+                    <div class="empty-icon">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#246B43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    </div>
                     <h3>No memories logged yet</h3>
                     <p>Every great journey starts with a single pin. Capture your first destination now.</p>
                     <button class="btn-primary-green" id="emptyNewMemoryBtn">+ Log Your First Trip</button>
@@ -369,7 +408,10 @@ $user_name = $_SESSION['user_name'] ?? 'Explorer';
     <!-- Leaflet JS & Custom Dashboard Scripts -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="js/map.js?v=2"></script>
-    <script type="module" src="js/dashboard.js"></script>
+    <script type="module" src="js/dashboard.js?v=9"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/dashboard_auto_edit.js?v=1"></script>
+    
 </body>
 
 </html>

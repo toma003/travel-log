@@ -1,0 +1,183 @@
+/* ==========================================================
+   STORY REPORT BUTTON & REASON MODAL
+   ========================================================== */
+.card-report-btn {
+    border: 1px solid var(--border-subtle, #E5E0D5);
+    background: transparent;
+    color: var(--text-muted, #5C665E);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.28rem 0.6rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.card-report-btn:hover {
+    color: #B83227;
+    border-color: rgba(184, 50, 39, 0.35);
+    background: #FFF8F7;
+}
+
+.report-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 26, 22, 0.52);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1500;
+}
+
+.report-modal-backdrop.hidden {
+    display: none;
+}
+
+.report-modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg-surface, #FFFFFF);
+    border: 1px solid var(--border-subtle, #E5E0D5);
+    border-radius: 16px;
+    box-shadow: 0 20px 44px rgba(20, 26, 22, 0.2);
+    overflow: hidden;
+}
+
+.report-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1.1rem 1.25rem;
+    border-bottom: 1px solid var(--border-subtle, #E5E0D5);
+}
+
+.report-modal-head h3 {
+    margin: 0;
+    font-family: var(--font-serif, 'Playfair Display', serif);
+    font-size: 1.2rem;
+    color: var(--text-dark, #1E2420);
+}
+
+.report-modal-sub {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted, #5C665E);
+}
+
+.report-close-btn {
+    border: none;
+    background: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--text-muted, #5C665E);
+    cursor: pointer;
+}
+
+.report-modal-body {
+    padding: 1.1rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.report-reasons-group {
+    border: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.report-reasons-group legend {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-dark, #1E2420);
+    margin-bottom: 0.25rem;
+}
+
+.report-reason-option {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--border-subtle, #E5E0D5);
+    border-radius: 10px;
+    font-size: 0.84rem;
+    color: var(--text-dark, #1E2420);
+    cursor: pointer;
+}
+
+.report-details-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.report-details-wrap label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted, #5C665E);
+}
+
+.report-details-wrap textarea {
+    width: 100%;
+    border: 1px solid var(--border-subtle, #E5E0D5);
+    border-radius: 10px;
+    padding: 0.6rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.84rem;
+    resize: vertical;
+}
+
+.report-modal-feedback {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.5rem 0.7rem;
+    border-radius: 8px;
+}
+
+.report-modal-feedback.hidden {
+    display: none;
+}
+
+.report-modal-feedback.error {
+    background: #FEF2F2;
+    color: #B83227;
+}
+
+.report-modal-feedback.success {
+    background: #ECFDF3;
+    color: #246B43;
+}
+
+.report-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+}
+
+.report-btn-secondary {
+    border: 1px solid var(--border-subtle, #E5E0D5);
+    background: #FAF8F3;
+    color: var(--text-dark, #1E2420);
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.report-btn-submit {
+    border: none;
+    background: #B83227;
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}

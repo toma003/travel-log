@@ -1,0 +1,524 @@
+/* ==========================================================================
+   TRAVEL LOG — GLOBAL RESPONSIVE OVERRIDES
+   ========================================================================== */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+/* ---------- 1. Tablet & Small Laptop (<= 1100px) ---------- */
+@media (max-width: 1100px) {
+    .pub-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    .pub-stat-card:nth-child(4) {
+        border-left: 0 !important;
+    }
+
+    .pub-stat-card:nth-child(n+4) {
+        border-top: 1px solid var(--border-subtle, #E5E0D5);
+    }
+
+    .community-grid,
+    .memories-grid,
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* ---------- 2. Tablet & Mobile Hero + Split Layouts (<= 992px) ---------- */
+@media (max-width: 992px) {
+    .hero-right {
+        display: none !important;
+    }
+
+    .hero-section {
+        min-height: 0 !important;
+        padding-top: 90px !important;
+        padding-bottom: 2.25rem !important;
+    }
+
+    .hero-container {
+        flex-direction: column !important;
+        min-height: 0 !important;
+        padding: 0 5% !important;
+    }
+
+    .hero-left {
+        width: 100% !important;
+        max-width: 580px !important;
+        margin: 0 auto !important;
+        padding: 1.5rem 0 1.25rem !important;
+        text-align: center !important;
+    }
+
+    .hero-heading {
+        font-size: 2.9rem !important;
+    }
+
+    .hero-text {
+        margin: 0 auto 2rem !important;
+    }
+
+    .hero-actions {
+        justify-content: center !important;
+    }
+
+    .steps-container {
+        flex-direction: column !important;
+    }
+
+    .step-card {
+        width: 100% !important;
+    }
+
+    .step-arrow {
+        transform: rotate(90deg);
+    }
+
+    .features-2x2-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Stack Community & Dashboard sidebar with main content */
+    .community-feed-layout,
+    .dashboard-layout,
+    .dashboard-container,
+    .main-split,
+    .journal-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 1.15rem !important;
+    }
+
+    .community-sidebar,
+    .dashboard-sidebar,
+    aside.sidebar {
+        width: 100% !important;
+        max-width: 100% !important;
+        position: static !important;
+    }
+}
+
+/* ---------- 3. Mobile Devices (<= 768px) ---------- */
+@media (max-width: 768px) {
+    /* --- App Navbar (includes/app_navbar.php) --- */
+    .dash-navbar.app-navbar,
+    .app-navbar {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0.5rem 0.75rem !important;
+        gap: 0.45rem 0.25rem !important;
+        height: auto !important;
+    }
+
+    .dash-nav-left {
+        display: flex !important;
+        align-items: center !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+    }
+
+    /* Keep "Travel Log" on ONE single horizontal line matching button height */
+    .dash-nav-left .brand-logo,
+    .brand-logo {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        gap: 0.25rem !important;
+        width: auto !important;
+        max-width: none !important;
+        white-space: nowrap !important;
+    }
+
+    .dash-nav-left .brand-logo-img,
+    .brand-logo-img {
+        width: 20px !important;
+        height: 20px !important;
+        min-width: 20px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .dash-nav-left .brand-text,
+    .brand-text {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        gap: 0.2rem !important;
+        font-size: 0.86rem !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        width: auto !important;
+    }
+
+    .dash-nav-left .brand-text strong,
+    .brand-text strong {
+        display: inline-block !important;
+        padding: 0.16rem 0.34rem !important;
+        border-radius: 5px !important;
+        font-size: 0.84rem !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+    }
+
+    .dash-nav-right {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 0.3rem !important;
+        margin-left: auto !important;
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    .app-nav-cta {
+        padding: 0.36rem 0.58rem !important;
+        font-size: 0.7rem !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+
+    .notif-bell-btn,
+    #notifBellBtn {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+        padding: 0 !important;
+    }
+
+    .account-trigger {
+        padding: 0.18rem 0.3rem !important;
+        gap: 0.2rem !important;
+    }
+
+    .account-trigger .user-avatar {
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 0.72rem !important;
+    }
+
+    /* Full-width compact second-row page switcher pills */
+    .dash-nav-center {
+        order: 3 !important;
+        width: 100% !important;
+        flex-basis: 100% !important;
+    }
+
+    .app-nav-pills {
+        width: 100% !important;
+        padding: 0.22rem !important;
+        gap: 0.15rem !important;
+        display: flex !important;
+        justify-content: space-between !important;
+    }
+
+    .app-nav-pill {
+        flex: 1 1 0 !important;
+        text-align: center !important;
+        padding: 0.34rem 0.25rem !important;
+        font-size: 0.73rem !important;
+        white-space: nowrap !important;
+    }
+
+    /* --- My Journal (dashboard.php) Mobile Layout --- */
+    .community-shell,
+    .dashboard-shell,
+    .dashboard-main {
+        padding: 0.85rem 0.85rem 2.5rem !important;
+    }
+
+    /* Show "Welcome back!" & Map BEFORE the sidebar filters on mobile */
+    .dashboard-main,
+    .main-content {
+        order: -1 !important;
+        width: 100% !important;
+    }
+
+    /* Compact 4-across Footprint stats instead of a tall 2x2 box */
+    .footprint-grid,
+    .stats-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 0.4rem !important;
+    }
+
+    .footprint-card,
+    .stat-card {
+        padding: 0.55rem 0.3rem !important;
+        text-align: center !important;
+        align-items: center !important;
+    }
+
+    .footprint-card .stat-value,
+    .footprint-num,
+    .stat-card h3 {
+        font-size: 1.15rem !important;
+        line-height: 1.15 !important;
+    }
+
+    .footprint-card .stat-label,
+    .footprint-lbl,
+    .stat-card p {
+        font-size: 0.62rem !important;
+    }
+
+    /* Stack "Your Journey Map" & "Saved Memories" headers cleanly above controls */
+    .map-section .section-header,
+    .memories-section .section-header,
+    .journal-section-header {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.65rem !important;
+        margin-bottom: 0.85rem !important;
+    }
+
+    .map-section .serif-title,
+    .memories-section .serif-title,
+    .section-header h2 {
+        font-size: 1.5rem !important;
+        line-height: 1.2 !important;
+        width: 100% !important;
+    }
+
+    .map-controls-right,
+    .view-toggle-group,
+    .memories-controls {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        gap: 0.5rem !important;
+    }
+
+    .view-mode-pills,
+    .map-view-tabs {
+        width: 100% !important;
+        display: flex !important;
+    }
+
+    .view-mode-pills button,
+    .map-view-tabs button {
+        flex: 1 1 0 !important;
+        padding: 0.42rem 0.4rem !important;
+        font-size: 0.74rem !important;
+        white-space: nowrap !important;
+    }
+
+    /* --- Community Hero & 3 Stat Pills (single clean row) --- */
+    .welcome-banner {
+        padding: 1.15rem 1rem !important;
+        margin-bottom: 1.1rem !important;
+    }
+
+    .banner-heading {
+        font-size: 1.6rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .community-stats-row {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0.45rem !important;
+        margin-top: 1rem !important;
+        width: 100% !important;
+    }
+
+    .c-stat-pill {
+        padding: 0.65rem 0.35rem !important;
+        text-align: center !important;
+        min-width: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .c-stat-num {
+        font-size: 1.2rem !important;
+        line-height: 1.15 !important;
+    }
+
+    .c-stat-lbl {
+        font-size: 0.6rem !important;
+        letter-spacing: 0.03em !important;
+        margin-top: 0.2rem !important;
+    }
+
+    .badge-soft,
+    #communityPinCount,
+    #pinCountBadge {
+        display: inline-flex !important;
+        align-items: center !important;
+        width: auto !important;
+        height: auto !important;
+        border-radius: 999px !important;
+        padding: 0.32rem 0.8rem !important;
+        font-size: 0.76rem !important;
+        white-space: nowrap !important;
+        line-height: 1.2 !important;
+    }
+
+    #communityMap,
+    #travelMap,
+    #memoryMap,
+    .leaflet-container {
+        height: 250px !important;
+        min-height: 230px !important;
+    }
+
+    /* --- Compact Sidebar Filter Cards (Vibe, Rating, Timeline, Sort) --- */
+    .community-sidebar,
+    .dashboard-sidebar,
+    aside.sidebar {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.65rem !important;
+    }
+
+    .sidebar-card {
+        padding: 0.8rem 0.9rem !important;
+        margin-bottom: 0 !important;
+    }
+
+    .sidebar-label {
+        display: block !important;
+        margin-bottom: 0.45rem !important;
+        font-size: 0.68rem !important;
+    }
+
+    /* Horizontal swipeable vibe pills instead of tall multi-row stack */
+    .filter-pill-group {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 0.45rem !important;
+        padding-bottom: 0.15rem !important;
+    }
+
+    .filter-pill-group::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-pill {
+        flex: 0 0 auto !important;
+        padding: 0.36rem 0.75rem !important;
+        font-size: 0.76rem !important;
+        white-space: nowrap !important;
+    }
+
+    .dash-select {
+        width: 100% !important;
+        padding: 0.52rem 0.75rem !important;
+        font-size: 0.84rem !important;
+    }
+
+    /* --- Cards & Modals --- */
+    .community-grid,
+    .memories-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.15rem !important;
+    }
+
+    .pub-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .pub-stat-card:nth-child(odd) {
+        border-left: 0 !important;
+    }
+
+    .pub-stat-card:nth-child(even) {
+        border-left: 1px solid var(--border-subtle, #E5E0D5) !important;
+    }
+
+    .pub-stat-card:nth-child(n+3) {
+        border-top: 1px solid var(--border-subtle, #E5E0D5) !important;
+    }
+
+    .sv-modal,
+    .modal-content,
+    .comments-modal-card {
+        width: 95% !important;
+        max-width: 95% !important;
+        margin: 1rem auto !important;
+        max-height: 90vh !important;
+    }
+
+    .sv-hero {
+        height: 220px !important;
+    }
+
+    .admin-table-wrap,
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Keep all 5 Admin Panel tabs visible on mobile (Stories, Reports, Comments, Users, Analytics) */
+    .admin-tabs,
+    .admin-tab-bar,
+    .admin-nav-tabs,
+    .admin-section-tabs,
+    [role="tablist"] {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 0.35rem !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 18px !important;
+        padding: 0.35rem !important;
+        box-sizing: border-box !important;
+    }
+
+    .admin-tabs button,
+    .admin-tab-bar button,
+    .admin-nav-tabs button,
+    .admin-section-tabs button,
+    [role="tablist"] button {
+        padding: 0.42rem 0.72rem !important;
+        font-size: 0.78rem !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* ---------- 4. Small Phones (<= 480px) ---------- */
+@media (max-width: 480px) {
+    .hero-heading {
+        font-size: 1.95rem !important;
+    }
+
+    .pub-stat-val {
+        font-size: 1.65rem !important;
+    }
+
+    .community-card-footer {
+        flex-wrap: wrap !important;
+        gap: 0.6rem !important;
+    }
+}

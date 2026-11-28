@@ -1,0 +1,216 @@
+/* ==========================================================
+   DASHBOARD LEFT SIDEBAR: FOOTPRINT STATS & VIBE FILTERS
+   ========================================================== */
+
+.dash-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    position: sticky;
+    top: 84px;
+    height: fit-content;
+}
+
+.sidebar-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem;
+    box-shadow: var(--shadow-card);
+}
+
+.sidebar-heading {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+    font-weight: 700;
+}
+
+/* 2x2 Footprint Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+}
+
+.stat-item {
+    background: var(--bg-parchment);
+    padding: 0.85rem 0.9rem;
+    border-radius: var(--radius-md);
+    text-align: left;
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.stat-item:hover {
+    border-color: var(--green-primary);
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    color: var(--green-primary);
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.45rem;
+}
+
+.stat-number {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.15;
+    margin-bottom: 0.15rem;
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Filter Pills & Inline "+ Add Vibe" */
+.tag-filter-list,
+.rating-filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-parchment);
+    color: var(--text-dark);
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-pill:hover {
+    border-color: var(--green-primary);
+}
+
+.filter-pill.active {
+    background: var(--green-primary);
+    color: #FFFFFF;
+    border-color: var(--green-primary);
+}
+
+.add-vibe-pill {
+    border: 1px dashed var(--green-primary);
+    background: transparent;
+    color: var(--green-primary);
+    font-weight: 600;
+}
+
+.add-vibe-pill:hover {
+    background: var(--green-soft);
+}
+
+.custom-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.remove-vibe-x {
+    font-size: 0.85rem;
+    line-height: 1;
+    opacity: 0.7;
+    padding-left: 2px;
+}
+
+.remove-vibe-x:hover {
+    opacity: 1;
+    color: #B91C1C;
+}
+
+.filter-pill.active .remove-vibe-x:hover {
+    color: #FCA5A5;
+}
+
+.inline-vibe-creator {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.inline-vibe-creator input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--green-primary);
+    border-radius: var(--radius-pill);
+    background: var(--bg-parchment);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    outline: none;
+}
+
+.vibe-confirm-btn,
+.vibe-cancel-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.vibe-confirm-btn {
+    background: var(--green-primary);
+    color: #FFFFFF;
+}
+
+.vibe-confirm-btn:hover {
+    background: var(--green-hover);
+}
+
+.vibe-cancel-btn {
+    background: var(--bg-tinted);
+    color: var(--text-muted);
+}
+
+.vibe-cancel-btn:hover {
+    color: var(--text-dark);
+}
+
+.dash-select {
+    width: 100%;
+    padding: 0.55rem 0.8rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-parchment);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    outline: none;
+    cursor: pointer;
+}
+
+@media (max-width: 960px) {
+    .dash-sidebar {
+        position: static;
+    }
+}

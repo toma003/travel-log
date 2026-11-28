@@ -1,0 +1,229 @@
+/* ==========================================================================
+   MY SUBMISSIONS — POST APPROVAL STATUS TRACKER
+   ========================================================================== */
+
+.submissions-shell {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+}
+
+.submissions-hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.submissions-stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sub-stat-pill {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(31, 95, 59, 0.14);
+    border-radius: 14px;
+    padding: 12px 18px;
+    min-width: 105px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sub-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #163020;
+    line-height: 1.1;
+}
+
+.sub-stat-pill.is-pending .sub-stat-num { color: #b45309; }
+.sub-stat-pill.is-approved .sub-stat-num { color: #166534; }
+.sub-stat-pill.is-rejected .sub-stat-num { color: #b91c1c; }
+
+.sub-stat-lbl {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #5b685f;
+    margin-top: 4px;
+}
+
+.submissions-panel {
+    margin-top: 24px;
+    background: #ffffff;
+    border: 1px solid #e6e8e3;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(22, 48, 32, 0.04);
+}
+
+.submissions-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.submissions-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #f4f5f0;
+    padding: 5px;
+    border-radius: 999px;
+}
+
+.sub-tab {
+    border: none;
+    background: transparent;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #47554c;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.sub-tab.active {
+    background: #1f5f3b;
+    color: #ffffff;
+}
+
+.submissions-table-wrap {
+    overflow-x: auto;
+}
+
+.submissions-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.submissions-table th {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b766f;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e6e8e3;
+}
+
+.submissions-table td {
+    padding: 14px;
+    border-bottom: 1px solid #f0f1ec;
+    vertical-align: middle;
+    font-size: 0.9rem;
+    color: #1e2923;
+}
+
+.sub-story-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+}
+
+.sub-thumb {
+    width: 52px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid #e2e6df;
+}
+
+.sub-story-title {
+    font-weight: 700;
+    color: #163020;
+    display: block;
+}
+
+.sub-story-loc {
+    font-size: 0.78rem;
+    color: #6b766f;
+}
+
+.sub-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sub-badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.sub-badge.approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.sub-badge.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.sub-badge.private-vis {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.sub-badge.public-vis {
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.sub-reason-text {
+    font-size: 0.82rem;
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 6px 10px;
+    border-radius: 8px;
+    max-width: 260px;
+}
+
+.sub-muted {
+    color: #8a948e;
+    font-size: 0.82rem;
+}
+
+.sub-action-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #d5ddd7;
+    color: #163020;
+    background: #ffffff;
+    transition: background 0.15s ease;
+}
+
+.sub-action-btn:hover {
+    background: #f4f7f5;
+}
+
+.sub-row-highlight {
+    background: #f0fdf4;
+}
+
+.sub-empty-cell {
+    text-align: center;
+    padding: 36px 16px !important;
+    color: #6b766f;
+}

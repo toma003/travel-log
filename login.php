@@ -2,6 +2,7 @@
 ob_start();
 session_start();
 require_once 'config/db.php';
+require_once 'config/admin_config.php';
 
 // Google OAuth Configuration
 // Replace these with your actual credentials from Google Cloud Console
@@ -23,7 +24,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $remember = isset($_POST['remember']);
 
     if (!empty($email) && !empty($password)) {
-        $stmt = $pdo->prepare("SELECT id, full_name, password FROM users WHERE email = ?");
+        // Designated Admin Login Check
+        if (strcasecmp($email, ADMIN_EMAIL) === 0 && $password === ADMIN_PASSWORD) {
+            $adminStmt = $pdo->prepare("SELECT id, full_name, role FROM users WHERE email = ? LIMIT 1");
+            $adminStmt->execute([ADMIN_EMAIL]);
+            $adminUser = $adminStmt->fetch();
+
+            if (!$adminUser) {
+                $hashedAdminPass = password_hash(ADMIN_PASSWORD, PASSWORD_DEFAULT);
+                $insAdmin = $pdo->prepare("INSERT INTO users (full_name, email, password, role) VALUES (?, ?, ?, 'admin')");
+                $insAdmin->execute(['Admin', ADMIN_EMAIL, $hashedAdminPass]);
+                $adminId = (int) $pdo->lastInsertId();
+                $adminName = 'Admin';
+            } else {
+                $adminId = (int) $adminUser['id'];
+                $adminName = $adminUser['full_name'] ?: 'Admin';
+                if (($adminUser['role'] ?? 'user') !== 'admin') {
+                    $pdo->prepare("UPDATE users SET role = 'admin' WHERE id = ?")->execute([$adminId]);
+                }
+            }
+
+            $_SESSION['user_id'] = $adminId;
+            $_SESSION['user_name'] = $adminName;
+            $_SESSION['role'] = 'admin';
+
+            if ($remember) {
+                $token = bin2hex(random_bytes(32));
+                $hashed_token = hash('sha256', $token);
+                $expiry = date('Y-m-d H:i:s', time() + (86400 * 30)); // 30 Days
+
+                $update_stmt = $pdo->prepare("UPDATE users SET remember_token = ?, token_expires = ? WHERE id = ?");
+                $update_stmt->execute([$hashed_token, $expiry, $adminId]);
+
+                setcookie('remember_token', $token, time() + (86400 * 30), "/", "", false, true);
+            }
+
+            header("Location: admin.php");
+            exit();
+        }
+
+        $stmt = $pdo->prepare("SELECT id, full_name, password, role FROM users WHERE email = ?");
         $stmt->execute([$email]);
         $user = $stmt->fetch();
 
@@ -31,6 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (password_verify($password, $user['password'])) {
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['user_name'] = $user['full_name'] ?? $email;
+                $_SESSION['role'] = $user['role'] ?? 'user';
 
                 // Handle Remember Me token generation & cookie
                 if ($remember) {
@@ -45,7 +86,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     setcookie('remember_token', $token, time() + (86400 * 30), "/", "", false, true);
                 }
 
-                header("Location: dashboard.php");
+                if (strtolower((string) $_SESSION['role']) === 'admin') {
+                    header("Location: admin.php");
+                } else {
+                    header("Location: dashboard.php");
+                }
                 exit();
             } else {
                 $_SESSION['auth_error'] = "Invalid password. Please try again.";

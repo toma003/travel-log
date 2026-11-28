@@ -1,0 +1,468 @@
+/* ==========================================================
+   COMMUNITY EXPLORE PAGE STYLESHEET
+   Pairs with base.css, dashboard.css, and modal.css
+   ========================================================== */
+
+.community-shell {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 1.75rem 2rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+}
+
+/* Hero Banner & Live Stats */
+.community-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.community-hero-text {
+    max-width: 620px;
+}
+
+.community-hero-text .banner-subtitle {
+    margin-bottom: 0;
+}
+
+.community-stats-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.c-stat-pill {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+    padding: 0.65rem 1.1rem;
+    border-radius: 14px;
+    min-width: 105px;
+}
+
+.c-stat-num {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #FFFFFF;
+}
+
+.c-stat-lbl {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 600;
+}
+
+/* Community Map Frame */
+#communityMap {
+    height: 310px;
+    width: 100%;
+    border-radius: var(--radius-md);
+    z-index: 1;
+}
+
+/* Two-Column Feed Layout (Left Sidebar + Right Cards) */
+.community-feed-layout {
+    display: grid;
+    grid-template-columns: 255px 1fr;
+    gap: 1.75rem;
+    align-items: start;
+}
+
+.community-sidebar {
+    position: sticky;
+    top: 84px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.community-sidebar .sidebar-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.15rem 1.2rem;
+    box-shadow: var(--shadow-card);
+}
+
+.community-sidebar .sidebar-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.community-sidebar .filter-pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.community-sidebar .add-vibe-pill {
+    border: 1.5px dashed var(--green-primary, #246B43);
+    background: transparent;
+    color: var(--green-primary, #246B43);
+    font-weight: 600;
+}
+
+.community-sidebar .add-vibe-pill:hover {
+    background: #EFF6F1;
+}
+
+.community-sidebar .dash-select {
+    width: 100%;
+}
+
+.community-feed-main {
+    min-width: 0;
+}
+
+/* ==========================================================
+   COMPACT EDITORIAL TRAVEL POSTCARD GRID
+   ========================================================== */
+.community-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.35rem;
+}
+
+.community-grid .postcard-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-surface, #FFFFFF);
+    border: 1px solid var(--border-subtle, #E5E0D5);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(30, 36, 32, 0.04);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.community-grid .postcard-card:hover {
+    transform: translateY(-4px);
+    border-color: #C5D3C8;
+    box-shadow: 0 12px 26px rgba(30, 36, 32, 0.09);
+}
+
+/* Sleek 172px Postcard Image Frame */
+.community-grid .postcard-card .card-image-wrap {
+    position: relative;
+    height: 172px;
+    overflow: hidden;
+    background: #EAE6D9;
+}
+
+.community-grid .postcard-card .card-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.community-grid .postcard-card:hover .card-image-wrap img {
+    transform: scale(1.04);
+}
+
+/* Subtle bottom vignette so floating author pill pops cleanly */
+.postcard-img-scrim {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 58px;
+    background: linear-gradient(to top, rgba(20, 26, 22, 0.55), transparent);
+    pointer-events: none;
+}
+
+/* Floating Frosted Author Pill on Photo Bottom-Left */
+.postcard-author-pill {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: calc(100% - 20px);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 3px 10px 3px 4px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-dark, #1E2420);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+}
+
+.author-chip-avatar {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--green-primary, #246B43);
+    color: #FFFFFF;
+    font-size: 0.66rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.author-chip-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Compact Card Content Body */
+.community-grid .postcard-card .card-body {
+    padding: 0.95rem 1.1rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.45rem;
+}
+
+.community-grid .postcard-card .card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.16rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-dark, #1E2420);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Single-Line Location + Short Date Metadata */
+.postcard-meta-line {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    color: var(--text-muted, #5C645E);
+    min-width: 0;
+}
+
+.postcard-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 600;
+    color: var(--green-primary, #246B43);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.postcard-location svg {
+    flex-shrink: 0;
+}
+
+.postcard-location span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.postcard-dot {
+    color: #B4BDB6;
+    flex-shrink: 0;
+}
+
+.postcard-date {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.74rem;
+}
+
+/* Clean 2-Line Story Preview (Eliminates Tall Blank Gaps) */
+.community-grid .postcard-card .card-excerpt {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--text-muted, #5C645E);
+    margin: 0.1rem 0 0.2rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.45em;
+}
+
+/* Single-Row Horizontal Vibe Pills */
+.community-grid .postcard-card .card-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    overflow: hidden;
+    margin: 0.1rem 0 0.25rem;
+}
+
+.community-grid .postcard-card .mini-tag {
+    flex-shrink: 0;
+    font-size: 0.71rem;
+    padding: 0.2rem 0.55rem;
+    background: var(--bg-parchment, #F7F5EE);
+    border: 1px solid var(--border-subtle, #E5E0D5);
+}
+
+/* Line 1: Read Story + Like & Comment on One Row */
+.community-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    margin-top: auto;
+    border-top: 1px dashed var(--border-subtle, #E2DDD0);
+}
+
+.community-card-footer .btn-read-more {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--green-primary, #246B43);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+}
+
+.community-card-footer .btn-read-more:hover {
+    transform: translateX(2px);
+}
+
+.community-card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.card-social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    height: 26px;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle, #E5E0D5);
+    background: var(--bg-parchment, #F7F5EE);
+    color: var(--text-muted, #5C645E);
+    font-family: inherit;
+    font-size: 0.73rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.card-social-pill:hover,
+.card-social-pill.is-reacted,
+.card-social-pill.active {
+    border-color: #C5D3C8;
+    color: var(--green-primary, #246B43);
+    background: #EFF6F1;
+}
+
+/* Line 2: Red Report Button Row */
+.community-card-report-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.45rem;
+}
+
+.community-grid .postcard-card .btn-report-story {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    padding: 0 0.7rem;
+    border-radius: 999px;
+    border: 1px solid #FCA5A5;
+    background: #FEF2F2;
+    color: #DC2626;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.community-grid .postcard-card .btn-report-story:hover {
+    background: #DC2626;
+    border-color: #DC2626;
+    color: #FFFFFF;
+}
+
+/* Hide any duplicate/old report buttons outside the second-line row */
+.community-grid .postcard-card > .card-body > :not(.community-card-report-row) .btn-report-story,
+.community-grid .postcard-card > .card-body > .btn-report-story,
+.community-grid .postcard-card .report-story-btn,
+.community-grid .postcard-card [data-action="report"]:not(.btn-report-story) {
+    display: none !important;
+}
+
+.community-loading-msg {
+    color: var(--text-muted);
+}
+
+.nav-link-clean {
+    text-decoration: none;
+}
+
+/* Monoline SVG Alignment inside Pills & Badges */
+.community-sidebar .filter-pill,
+.community-grid .postcard-card .mini-tag,
+.community-grid .postcard-card .card-photo-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.guest-preview-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.guest-preview-banner svg {
+    flex-shrink: 0;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+    .community-feed-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .community-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .community-shell {
+        padding: 1.25rem 1rem 3rem;
+    }
+
+    #communityMap {
+        height: 250px;
+    }
+}

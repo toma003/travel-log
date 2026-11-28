@@ -1,6 +1,6 @@
 <?php
 $page_title = "Map & Memories";
-$extra_css = "landing.css";
+$extra_css = "index.css";
 include 'includes/header.php';
 ?>
 
@@ -109,8 +109,8 @@ include 'includes/header.php';
                 </svg>
             </div>
             <div class="step-content">
-                <h3>1. Create Your Trip</h3>
-                <p>Give your trip a name, add dates, and start documenting your experience.</p>
+                <h3>1. Log a New Memory</h3>
+                <p>Add your story title, travel date, 5-star rating, and custom vibe tags in seconds.</p>
             </div>
         </div>
 
@@ -125,8 +125,8 @@ include 'includes/header.php';
                 </svg>
             </div>
             <div class="step-content">
-                <h3>2. Add Your Destinations</h3>
-                <p>Pin visited places and wishlist locations on your interactive map.</p>
+                <h3>2. Pin Your Destination</h3>
+                <p>Search any location to drop an interactive pin directly onto your personal journey map.</p>
             </div>
         </div>
 
@@ -142,8 +142,8 @@ include 'includes/header.php';
                 </svg>
             </div>
             <div class="step-content">
-                <h3>3. Preserve Your Memories</h3>
-                <p>Add photos and stories, then revisit or share your journey.</p>
+                <h3>3. Relive &amp; Share</h3>
+                <p>Upload photo galleries, keep entries private, or publish to the Community feed.</p>
             </div>
         </div>
     </div>
@@ -170,7 +170,7 @@ include 'includes/header.php';
                     </svg>
                     Interactive Travel Map
                 </h3>
-                <p>See your visited destinations and future wishlist locations on an interactive map.</p>
+                <p>Pin every place you visit, filter by vibe or star rating, and track your live travel footprint.</p>
             </div>
         </div>
 
@@ -184,25 +184,25 @@ include 'includes/header.php';
                     <svg class="feature-title-icon" viewBox="0 0 24 24" fill="#26593F">
                         <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54-1.96-2.36L6.5 17h11l-3.54-4.71z"/>
                     </svg>
-                    Memories & Travel Journals
+                    Rich Photo Galleries &amp; Stories
                 </h3>
-                <p>Keep your photos, dates, and stories together in one place.</p>
+                <p>Preserve multi-photo galleries, dates, 5-star ratings, and personal stories together in one place.</p>
             </div>
         </div>
 
-        <!-- Feature 3: Organized Travel Experiences -->
+        <!-- Feature 3: Vibe Filters & Community Feed -->
         <div class="feature-row">
             <div class="feature-img-box">
-                <img src="images/img4.jpg" alt="Organized Travel Experiences" onerror="this.src='css/bg.jpg';">
+                <img src="images/img4.0.jpg" alt="Vibe Filters & Community Feed" onerror="this.src='css/bg.jpg';">
             </div>
             <div class="feature-info">
                 <h3>
                     <svg class="feature-title-icon" viewBox="0 0 24 24" fill="#26593F">
-                        <path d="M17 6h-2V3c0-.55-.45-1-1-1h-4c-.55 0-1 .45-1 1v3H7c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2h2v2h-2V4zm6 15H7V8h10v11z"/>
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
                     </svg>
-                    Organized Travel Experiences
+                    Vibe Tags &amp; Community Feed
                 </h3>
-                <p>Group multiple destinations and stops under one master trip container.</p>
+                <p>Organize journeys with custom vibe tags, or explore public stories with hearts, comments, and replies.</p>
             </div>
         </div>
 
@@ -273,5 +273,18 @@ include 'includes/header.php';
     </footer>
 </div>
 
+<script>
+(function () {
+    const navEl = document.querySelector('header, .navbar, nav');
+    if (!navEl) return;
+
+    function syncNavbarScroll() {
+        navEl.classList.toggle('is-scrolled', window.scrollY > 20);
+    }
+
+    syncNavbarScroll();
+    window.addEventListener('scroll', syncNavbarScroll, { passive: true });
+})();
+</script>
 </body>
 </html>

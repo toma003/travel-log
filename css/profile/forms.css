@@ -1,0 +1,190 @@
+/* ==========================================================
+   PROFILE PAGE — SETTINGS CARDS & FORM CONTROLS
+   Flat, quiet cards: the passport above is the one loud thing.
+   ========================================================== */
+.settings-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 1.75rem;
+}
+
+.settings-card-header {
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.settings-card-header h2 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    line-height: 1.25;
+}
+
+.settings-card-header p {
+    max-width: 52ch;
+    margin-top: 0.3rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.s-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.s-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.s-field-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.s-field label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.char-hint {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.s-field input[type="text"],
+.s-field input[type="email"],
+.s-field input[type="password"],
+.s-field textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-parchment);
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.s-field input:focus,
+.s-field textarea:focus {
+    outline: none;
+    background: #FFFFFF;
+    border-color: var(--green-primary);
+    box-shadow: 0 0 0 3px rgba(36, 107, 67, 0.14);
+}
+
+.s-field input:user-invalid {
+    border-color: #DC2626;
+}
+
+.s-field textarea {
+    resize: vertical;
+    min-height: 92px;
+    line-height: 1.5;
+}
+
+/* ---------- Photo picker ---------- */
+.photo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.photo-row p {
+    margin: 0;
+    max-width: 34ch;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.photo-pick-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--green-primary);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--green-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.photo-pick-btn:hover {
+    background: var(--green-soft);
+}
+
+#avatar:focus-visible + .photo-pick-btn {
+    outline: 2px solid var(--green-primary);
+    outline-offset: 2px;
+}
+
+/* ---------- Password fields ---------- */
+.pw-wrap {
+    position: relative;
+}
+
+.pw-wrap input[type="password"],
+.pw-wrap input[type="text"] {
+    padding-right: 4.4rem;
+}
+
+.pw-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    padding: 0.3rem 0.55rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--green-primary);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pw-toggle:hover {
+    background: var(--green-soft);
+}
+
+.pw-toggle:focus-visible {
+    outline: 2px solid var(--green-primary);
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 0.4rem;
+}
+
+@media (max-width: 640px) {
+    .s-field-row {
+        grid-template-columns: 1fr;
+    }
+    .settings-card {
+        padding: 1.35rem;
+    }
+}

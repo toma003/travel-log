@@ -1,0 +1,290 @@
+/* ==========================================================================
+   COMMUNITY SOCIAL MODULE (Reactions + Comments & Replies)
+   ========================================================================== */
+
+.community-social-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.social-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(30, 36, 32, 0.14);
+    background: #FAF8F3;
+    color: #1E2420;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.social-action-btn:hover {
+    border-color: #246B43;
+    background: #F1F6F3;
+}
+
+.social-action-btn.is-active {
+    border-color: #246B43;
+    background: rgba(36, 107, 67, 0.12);
+    color: #246B43;
+}
+
+.social-action-count {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Comments & Replies Section inside Story Viewer */
+.sv-comments-section {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(30, 36, 32, 0.1);
+}
+
+.sv-comments-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1E2420;
+}
+
+.sv-comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.sv-comment-input {
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(30, 36, 32, 0.18);
+    background: #FFFFFF;
+    color: #1E2420;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.86rem;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.sv-comment-input:focus {
+    outline: none;
+    border-color: #246B43;
+}
+
+.sv-comment-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sv-char-counter {
+    font-size: 0.75rem;
+    color: #5C665E;
+}
+
+.sv-submit-btn {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #246B43;
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sv-submit-btn:hover:not(:disabled) {
+    background: #1B5434;
+}
+
+.sv-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.sv-comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sv-comment-item {
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: #FAF8F3;
+    border: 1px solid rgba(30, 36, 32, 0.08);
+}
+
+.sv-comment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 0.78rem;
+}
+
+.sv-comment-author-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.sv-comment-author {
+    font-weight: 700;
+    color: #1E2420;
+}
+
+.sv-comment-author-link {
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.sv-comment-author-link:hover {
+    color: #246B43;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.sv-author-badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(36, 107, 67, 0.14);
+    color: #246B43;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.sv-comment-date {
+    color: #5C665E;
+    font-size: 0.73rem;
+}
+
+.sv-comment-body {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #1E2420;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.sv-comment-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.sv-reply-toggle-btn,
+.sv-more-replies-btn {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #246B43;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sv-reply-toggle-btn:hover,
+.sv-more-replies-btn:hover {
+    text-decoration: underline;
+}
+
+.sv-replies-list {
+    margin-top: 10px;
+    margin-left: 16px;
+    padding-left: 12px;
+    border-left: 2px solid rgba(36, 107, 67, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sv-reply-item {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    border: 1px solid rgba(30, 36, 32, 0.07);
+}
+
+.sv-reply-item:nth-child(2) {
+    margin-left: 12px;
+}
+
+.sv-reply-item:nth-child(3) {
+    margin-left: 24px;
+}
+
+.sv-reply-item:nth-child(4) {
+    margin-left: 36px;
+}
+
+.sv-reply-item:nth-child(n + 5) {
+    margin-left: 44px;
+}
+
+.sv-reply-form {
+    margin-top: 8px;
+    margin-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sv-reply-input {
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(30, 36, 32, 0.18);
+    background: #FFFFFF;
+    color: #1E2420;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.sv-reply-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.sv-cancel-reply-btn {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(30, 36, 32, 0.16);
+    background: transparent;
+    color: #5C665E;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.76rem;
+    cursor: pointer;
+}
+
+.sv-empty-comments,
+.sv-social-status {
+    font-size: 0.82rem;
+    color: #5C665E;
+    margin: 6px 0;
+}

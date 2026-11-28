@@ -1,0 +1,552 @@
+/* ==========================================================================
+   ADMIN MODERATION PANEL STYLES
+   ========================================================================== */
+
+.admin-shell {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.admin-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+}
+
+.admin-stat-card {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid rgba(30, 36, 32, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #1E2420;
+    line-height: 1.1;
+}
+
+.admin-stat-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #5C665E;
+}
+
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 999px;
+    background: #EFECE4;
+}
+
+.admin-tab-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: #5C665E;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.admin-tab-btn.active {
+    background: #FFFFFF;
+    color: #246B43;
+    box-shadow: 0 2px 6px rgba(30, 36, 32, 0.08);
+}
+
+.admin-panel-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 1px solid rgba(30, 36, 32, 0.09);
+    overflow: hidden;
+}
+
+.admin-panel-card.hidden {
+    display: none;
+}
+
+.admin-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(30, 36, 32, 0.08);
+}
+
+.admin-panel-head h2 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #1E2420;
+}
+
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+}
+
+.admin-table th {
+    text-align: left;
+    padding: 12px 16px;
+    background: #FAF8F3;
+    color: #5C665E;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(30, 36, 32, 0.08);
+}
+
+.admin-table td {
+    padding: 13px 16px;
+    color: #1E2420;
+    border-bottom: 1px solid rgba(30, 36, 32, 0.06);
+    vertical-align: middle;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-subtext {
+    display: block;
+    font-size: 0.75rem;
+    color: #5C665E;
+    margin-top: 2px;
+}
+
+.admin-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.admin-badge.public,
+.admin-badge.admin {
+    background: rgba(36, 107, 67, 0.13);
+    color: #246B43;
+}
+
+.admin-badge.private,
+.admin-badge.user {
+    background: rgba(92, 102, 94, 0.14);
+    color: #49524B;
+}
+
+.admin-actions-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.admin-btn {
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid rgba(30, 36, 32, 0.16);
+    background: #FAF8F3;
+    color: #1E2420;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.admin-btn:hover:not(:disabled) {
+    border-color: #246B43;
+    background: #F1F6F3;
+    color: #246B43;
+}
+
+.admin-btn.danger {
+    border-color: rgba(192, 57, 43, 0.28);
+    color: #B83227;
+    background: #FFF8F7;
+}
+
+.admin-btn.danger:hover:not(:disabled) {
+    background: #B83227;
+    color: #FFFFFF;
+}
+
+.admin-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.admin-toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: #1E2420;
+    color: #FFFFFF;
+    font-size: 0.83rem;
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(30, 36, 32, 0.22);
+    z-index: 1400;
+    transition: opacity 0.2s ease;
+}
+
+.admin-toast.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.admin-empty-cell {
+    text-align: center;
+    padding: 28px 16px !important;
+    color: #5C665E !important;
+}
+
+/* ==========================================================================
+   FILTER BAR, APPROVAL BADGES & STORY REVIEW MODAL
+   ========================================================================== */
+
+/* Clickable KPI Cards */
+.admin-stat-card[data-jump-tab] {
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.admin-stat-card[data-jump-tab]:hover {
+    transform: translateY(-2px);
+    border-color: #1f5f3b;
+    box-shadow: 0 8px 20px rgba(24, 58, 39, 0.08);
+}
+
+/* Panel Header & Filter Controls */
+.admin-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-status-group {
+    display: inline-flex;
+    align-items: center;
+    background: #f4f1ea;
+    border: 1px solid #e3ddd0;
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+}
+
+.admin-filter-btn {
+    border: none;
+    background: transparent;
+    color: #4f5852;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.admin-filter-btn:hover {
+    color: #1a2e22;
+}
+
+.admin-filter-btn.active {
+    background: #1f5f3b;
+    color: #ffffff;
+}
+
+.admin-select {
+    appearance: none;
+    background-color: #ffffff;
+    border: 1px solid #dcd6c8;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #24332a;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.16s ease;
+}
+
+.admin-select:focus {
+    border-color: #1f5f3b;
+}
+
+/* Approval & Report Status Badges */
+.admin-badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.admin-badge.approved,
+.admin-badge.reviewed {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.admin-badge.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.admin-badge.dismissed {
+    background: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #e5e7eb;
+}
+
+/* Story Review Modal (Self-Contained Styles) */
+.report-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(17, 26, 21, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.report-modal-backdrop.hidden {
+    display: none;
+}
+
+.admin-review-modal-card {
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fffdf9;
+    border: 1px solid #e5dfd2;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(15, 28, 20, 0.22);
+    padding: 24px;
+}
+
+.admin-review-modal-card .report-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #ece6d9;
+}
+
+.admin-review-modal-card .report-modal-head h3 {
+    margin: 8px 0 4px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.4rem;
+    color: #182b20;
+}
+
+.admin-review-modal-card .report-modal-sub {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #647068;
+}
+
+.admin-review-modal-card .report-close-btn {
+    border: none;
+    background: #f3efe6;
+    color: #2f3b34;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.admin-review-modal-card .report-close-btn:hover {
+    background: #e6dfd1;
+}
+
+.admin-review-modal-card .report-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 16px;
+}
+
+.admin-review-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+}
+
+.admin-review-thumb {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #e2dbd0;
+    background: #f5f2eb;
+}
+
+.admin-review-info {
+    background: #f7f4ed;
+    border: 1px solid #e7e1d4;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: #2c3831;
+}
+
+.admin-review-info p {
+    margin: 0;
+}
+
+.admin-review-story-text {
+    margin: 6px 0 0;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid #e5dfd2;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #223028;
+    white-space: pre-line;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.admin-review-modal-card .report-details-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: #24332a;
+}
+
+.admin-review-modal-card textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d8d1c3;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #1f2d25;
+    background: #ffffff;
+    resize: vertical;
+}
+
+.admin-review-modal-card textarea:focus {
+    outline: none;
+    border-color: #1f5f3b;
+}
+
+.admin-review-modal-card .report-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #ece6d9;
+}
+
+.admin-review-modal-card .report-btn-secondary {
+    border: 1px solid #d5cec0;
+    background: #ffffff;
+    color: #36423b;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.admin-review-modal-card .report-btn-submit {
+    border: none;
+    background: #1f5f3b;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.admin-review-modal-card .report-btn-submit:hover {
+    background: #17492d;
+}
+
+@media (max-width: 720px) {
+    .admin-filters {
+        width: 100%;
+    }
+
+    .admin-status-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .admin-filter-btn {
+        flex: 1;
+        text-align: center;
+        padding: 6px 8px;
+    }
+}

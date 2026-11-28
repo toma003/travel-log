@@ -1,5 +1,3 @@
-
-
 <!-- + NEW MEMORY MODAL -->
 
 
@@ -54,6 +52,59 @@
                     <textarea id="memoryStory" name="story" rows="3" placeholder="What happened here? Write down the sights, sounds, and feelings..." required></textarea>
                 </div>
 
+                <!-- Place Rating -->
+                <!-- Place Rating -->
+                <div class="form-group">
+                    <label id="ratingLabel">Place Rating *</label>
+                    <div class="rating-card-box" role="radiogroup" aria-labelledby="ratingLabel">
+                        <p class="rating-prompt">How would you rate this destination?</p>
+
+                        <div class="rating-stars-wrap">
+                            <div class="star-rating-input">
+                                <input type="radio" id="star5" name="rating" value="5" checked>
+                                <label for="star5" title="5 — Excellent">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 2.5l2.95 6.08 6.7.95-4.86 4.7 1.16 6.67L12 17.73 6.05 20.9l1.16-6.67-4.86-4.7 6.7-.95L12 2.5z"/>
+                                    </svg>
+                                </label>
+
+                                <input type="radio" id="star4" name="rating" value="4">
+                                <label for="star4" title="4 — Great">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 2.5l2.95 6.08 6.7.95-4.86 4.7 1.16 6.67L12 17.73 6.05 20.9l1.16-6.67-4.86-4.7 6.7-.95L12 2.5z"/>
+                                    </svg>
+                                </label>
+
+                                <input type="radio" id="star3" name="rating" value="3">
+                                <label for="star3" title="3 — Good">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 2.5l2.95 6.08 6.7.95-4.86 4.7 1.16 6.67L12 17.73 6.05 20.9l1.16-6.67-4.86-4.7 6.7-.95L12 2.5z"/>
+                                    </svg>
+                                </label>
+
+                                <input type="radio" id="star2" name="rating" value="2">
+                                <label for="star2" title="2 — Fair">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 2.5l2.95 6.08 6.7.95-4.86 4.7 1.16 6.67L12 17.73 6.05 20.9l1.16-6.67-4.86-4.7 6.7-.95L12 2.5z"/>
+                                    </svg>
+                                </label>
+
+                                <input type="radio" id="star1" name="rating" value="1">
+                                <label for="star1" title="1 — Bad">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 2.5l2.95 6.08 6.7.95-4.86 4.7 1.16 6.67L12 17.73 6.05 20.9l1.16-6.67-4.86-4.7 6.7-.95L12 2.5z"/>
+                                    </svg>
+                                </label>
+                            </div>
+
+                            <div class="rating-scale-labels">
+                                <span>Bad</span>
+                                <span>Excellent</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Multi-Tag Vibe Selector -->
                 <div class="form-group">
                     <label>Vibes & Tags <span class="label-hint">(Select one or more)</span></label>
@@ -71,8 +122,64 @@
 
                 <!-- Photo Upload -->
                 <div class="form-group">
-                    <label for="memoryPhotos">Upload Photos <span class="label-hint">(Optional)</span></label>
-                    <input type="file" id="memoryPhotos" name="photos[]" accept="image/*" multiple class="file-input-box">
+                    <label for="memoryPhotos">Photos <span class="label-hint">(Optional &middot; the first photo becomes the cover)</span></label>
+                    <div class="photo-upload">
+                        <input type="file" id="memoryPhotos" name="photos[]" accept="image/*" multiple class="photo-input">
+                        <label for="memoryPhotos" class="photo-dropzone" id="photoDropzone">
+                            <span class="dz-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="16" rx="3"/>
+                                    <circle cx="9" cy="10" r="1.6"/>
+                                    <path d="m21 16-5-5-8 8"/>
+                                </svg>
+                            </span>
+                            <span class="dz-text">
+                                <strong>Drop photos here</strong> or <span class="dz-link">browse</span>
+                            </span>
+                            <span class="dz-hint">JPG, PNG or WEBP &middot; select as many as you like</span>
+                        </label>
+                        <div class="photo-summary" id="photoSummary" hidden>
+                            <span id="photoSummaryText"></span>
+                            <button type="button" class="photo-clear-btn" id="photoClearBtn">Clear all</button>
+                        </div>
+                        <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+                    </div>
+                </div>
+
+                <!-- Visibility Selector (Public vs. Private) -->
+                <div class="form-group">
+                    <label id="visibilityLabel">Who can see this? *</label>
+                    <div class="visibility-selector" role="radiogroup" aria-labelledby="visibilityLabel">
+                        <label class="visibility-option">
+                            <input type="radio" name="visibility" value="private" checked>
+                            <div class="visibility-card">
+                                <span class="vis-check" aria-hidden="true"></span>
+                                <span class="vis-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+                                        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                                    </svg>
+                                </span>
+                                <div class="vis-title">Private</div>
+                                <div class="vis-desc">Only you can view this memory. It won&rsquo;t appear in the public feed.</div>
+                            </div>
+                        </label>
+                        <label class="visibility-option">
+                            <input type="radio" name="visibility" value="public">
+                            <div class="visibility-card">
+                                <span class="vis-check" aria-hidden="true"></span>
+                                <span class="vis-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M3 12h18"/>
+                                        <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/>
+                                    </svg>
+                                </span>
+                                <div class="vis-title">Public</div>
+                                <div class="vis-desc">Anyone using Travel Log can discover and view this memory.</div>
+                            </div>
+                        </label>
+                    </div>
                 </div>
             </div>
 

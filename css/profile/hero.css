@@ -1,0 +1,334 @@
+/* ==========================================================
+   PROFILE PAGE — PASSPORT HERO
+   A two-page spread: green cover (photo + tier) on the left,
+   the data page (identity + stamps) on the right.
+   ========================================================== */
+.profile-hero-card {
+    --cover: #143D27;
+    --cover-hi: #1D5136;
+    --foil: #D2B574;
+    --paper: #F6F4EC;
+    --ink-green: #1F6B42;
+    --ink-blue: #2D4F85;
+    --ink-brass: #7A5A22;
+
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+    background: var(--paper);
+    border: 1px solid var(--border-subtle);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 14px 40px rgba(20, 40, 28, 0.1);
+}
+
+/* ---------- Cover page ---------- */
+.passport-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 1.5rem 1.85rem;
+    color: var(--foil);
+    background:
+        radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.09), transparent 55%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 4px),
+        linear-gradient(170deg, var(--cover-hi), var(--cover));
+    box-shadow: inset -12px 0 16px -12px rgba(0, 0, 0, 0.4); /* the spine */
+}
+
+.passport-emblem {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1.5px solid var(--foil);
+    border-radius: 50%;
+}
+
+.passport-cover-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.profile-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profile-avatar-lg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 148px;
+    height: 184px;
+    border-radius: 12px;
+    border: 3px solid var(--foil);
+    background: linear-gradient(145deg, #246B43, #17462B);
+    color: #FFFFFF;
+    font-family: var(--font-serif);
+    font-size: 3.4rem;
+    font-weight: 700;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.profile-avatar-lg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-camera-btn {
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--foil);
+    color: var(--cover);
+    border: 3px solid var(--cover);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.avatar-camera-btn:hover {
+    background: #E6CD92;
+}
+
+.avatar-camera-btn:focus-visible,
+.passport-page a:focus-visible {
+    outline: 2px solid var(--green-primary);
+    outline-offset: 2px;
+}
+
+.avatar-camera-btn:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+.passport-tier {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--foil);
+}
+
+/* ---------- Data page ---------- */
+.passport-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: 2rem 2.25rem 1.75rem;
+    background:
+        repeating-radial-gradient(circle at 100% 0, transparent 0 15px, rgba(36, 107, 67, 0.045) 15px 16px),
+        var(--paper);
+}
+
+.profile-name-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+}
+
+.profile-name-block h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--text-dark);
+    overflow-wrap: anywhere;
+}
+
+.passport-public-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(36, 107, 67, 0.28);
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--green-primary);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.passport-public-link:hover {
+    background: #FFFFFF;
+    border-color: var(--green-primary);
+    transform: translateY(-1px);
+}
+
+.passport-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 0;
+    padding: 1.1rem 0;
+    border-block: 1px solid var(--border-subtle);
+}
+
+.passport-fields dt {
+    margin-bottom: 0.2rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.passport-fields dd {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    overflow-wrap: anywhere;
+}
+
+.passport-fields a,
+.profile-bio-empty a {
+    color: var(--green-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.profile-bio-text,
+.profile-bio-empty {
+    max-width: 58ch;
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text-dark);
+}
+
+.profile-bio-empty {
+    color: var(--text-muted);
+}
+
+/* ---------- Stamps (the stats) ---------- */
+.passport-stamps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stamp {
+    --tilt: -3deg;
+    position: relative;
+    display: grid;
+    place-content: center;
+    width: 108px;
+    aspect-ratio: 1;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    text-align: center;
+    transform: rotate(var(--tilt));
+    animation: stamp-press 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.stamp::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px dashed currentColor;
+    border-radius: 50%;
+    opacity: 0.55;
+}
+
+.stamp strong {
+    font-family: var(--font-serif);
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stamp span {
+    display: block;
+    max-width: 72px;
+    margin: 0.2rem auto 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.stamp:nth-child(1) { color: var(--ink-green); --tilt: -4deg; animation-delay: 0.15s; }
+.stamp:nth-child(2) { color: var(--ink-blue);  --tilt: 2deg;  animation-delay: 0.3s; }
+.stamp:nth-child(3) { color: var(--ink-brass); --tilt: -2deg; animation-delay: 0.45s; }
+
+@keyframes stamp-press {
+    from { opacity: 0; transform: rotate(var(--tilt)) scale(1.35); }
+    to   { opacity: 1; transform: rotate(var(--tilt)) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stamp { animation: none; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+    .profile-hero-card {
+        grid-template-columns: 1fr;
+    }
+
+    .passport-cover {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "photo title"
+            "photo tier";
+        align-content: center;
+        justify-items: start;
+        column-gap: 1.25rem;
+        row-gap: 0.15rem;
+        padding: 1.25rem 1.25rem 1.5rem;
+        box-shadow: none;
+    }
+
+    .passport-emblem { display: none; }
+    .passport-cover-title { grid-area: title; align-self: end; }
+    .profile-avatar-wrap  { grid-area: photo; }
+    .passport-tier        { grid-area: tier; align-self: start; }
+
+    .profile-avatar-lg {
+        width: 92px;
+        height: 114px;
+        font-size: 2.2rem;
+    }
+
+    .avatar-camera-btn {
+        width: 32px;
+        height: 32px;
+        right: -8px;
+        bottom: -8px;
+    }
+
+    .passport-page {
+        padding: 1.5rem 1.25rem 1.5rem;
+    }
+
+    .passport-stamps {
+        gap: 0.7rem;
+    }
+
+    .stamp {
+        width: 88px;
+    }
+
+    .stamp strong { font-size: 1.55rem; }
+    .stamp span   { max-width: 62px; font-size: 0.66rem; }
+}
