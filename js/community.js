@@ -1,6 +1,7 @@
 /*
    COMMUNITY EXPLORE MODULE
    Loads public memories from api/get_memories.php?mode=public
+   UI: minimal split view — story grid + map that highlights the pin of the hovered card
 */
 
 const tagSvgs = {
@@ -105,6 +106,16 @@ function initCommunityMap() {
     markersLayer = L.layerGroup().addTo(communityMap);
 }
 
+const markerById = new Map();
+
+function setPinHot(memoryId, on) {
+    const marker = markerById.get(String(memoryId));
+    const el = marker?.getElement?.();
+    if (!el) return;
+    el.classList.toggle('is-hot', on);
+    marker.setZIndexOffset(on ? 1000 : 0);
+}
+
 function renderMapPins(memories) {
     const countPill = document.getElementById('communityPinCount');
     if (countPill) {
@@ -113,13 +124,15 @@ function renderMapPins(memories) {
     if (!communityMap || !markersLayer) return;
 
     markersLayer.clearLayers();
+    markerById.clear();
     const bounds = [];
 
-    const greenIcon = L.divIcon({
-        className: 'custom-green-pin',
-        html: `<div style="width:18px;height:18px;background:#246B43;border:3px solid #fff;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>`,
-        iconSize: [18, 18],
-        iconAnchor: [9, 9]
+    const pinIcon = L.divIcon({
+        className: 'cm-pin',
+        html: '<span></span>',
+        iconSize: [14, 14],
+        iconAnchor: [7, 7],
+        popupAnchor: [0, -10]
     });
 
     memories.forEach(mem => {
@@ -131,14 +144,24 @@ function renderMapPins(memories) {
         bounds.push([lat, lng]);
 
         const popupHtml = `
-            <div style="min-width:195px;font-family:'Plus Jakarta Sans',sans-serif;">
-                <img src="${escapeHtml(mem.cover_photo || 'css/bg.jpg')}" style="width:100%;height:95px;object-fit:cover;border-radius:8px;margin-bottom:6px;">
-                <strong style="display:block;font-size:0.92rem;color:#1E2420;">${escapeHtml(mem.title)}</strong>
-                <span style="font-size:0.76rem;color:#246B43;font-weight:600;display:inline-flex;align-items:center;gap:4px;margin:2px 0;">${pinSvg} ${escapeHtml(mem.location_name)}</span>
-                <span style="display:block;font-size:0.74rem;color:#5C665E;">By ${escapeHtml(mem.author_name || 'Explorer')} &bull; <strong style="color:#D97706;">★ ${rating}.0</strong></span>
+            <img class="cm-pop-img" src="${escapeHtml(mem.cover_photo || 'css/bg.jpg')}" alt="">
+            <div class="cm-pop-body">
+                <strong class="cm-pop-title">${escapeHtml(mem.title)}</strong>
+                <span class="cm-pop-loc">${escapeHtml(mem.location_name)} &bull; ★ ${rating}.0</span>
+                <button type="button" class="cm-pop-btn">Read story</button>
             </div>
         `;
-        L.marker([lat, lng], { icon: greenIcon }).bindPopup(popupHtml).addTo(markersLayer);
+
+        const marker = L.marker([lat, lng], { icon: pinIcon })
+            .bindPopup(popupHtml, { className: 'cm-popup', closeButton: false })
+            .addTo(markersLayer);
+
+        marker.on('popupopen', (e) => {
+            e.popup.getElement()?.querySelector('.cm-pop-btn')
+                ?.addEventListener('click', () => openCommunityStoryModal(mem));
+        });
+
+        markerById.set(String(mem.id), marker);
     });
 
     if (bounds.length > 0) {
@@ -256,6 +279,8 @@ function renderCards(memories) {
     const emptyState = document.getElementById('communityEmptyState');
     if (!grid) return;
 
+    grid.setAttribute('aria-busy', 'false');
+
     emptyState?.classList.toggle('hidden', memories.length > 0);
     if (memories.length === 0) {
         grid.innerHTML = '';
@@ -270,20 +295,10 @@ function renderCards(memories) {
         const location = escapeHtml(mem.location_name);
         const author = escapeHtml(mem.author_name || 'Explorer');
         const authorInitial = escapeHtml((mem.author_name || 'E').trim().charAt(0).toUpperCase());
-        const { rating, html: badgeStars } = buildStarsHtml(mem.rating);
+        const { rating } = buildStarsHtml(mem.rating);
+
         const followingBadge = mem.is_following_author
-            ? `<span style="font-size:0.66rem;font-weight:700;padding:1px 6px;border-radius:999px;background:#E4EFE8;color:#246B43;margin-left:2px;">Following</span>`
-            : '';
-
-        const tagsHtml = (mem.tags || 'Adventure').split(',').filter(Boolean).map(t => {
-            const clean = t.trim();
-            const icon = tagSvgs[clean] || defaultTagSvg;
-            return `<span class="mini-tag">${icon} ${escapeHtml(clean)}</span>`;
-        }).join('');
-
-        const photoCount = Array.isArray(mem.photos) ? mem.photos.length : (parseInt(mem.photo_count, 10) || 1);
-        const photoCountBadge = photoCount > 1
-            ? `<span class="card-photo-count">${cameraSvg} ${photoCount}</span>`
+            ? `<span class="cm-following">Following</span>`
             : '';
 
         const reactionCount = parseInt(mem.reaction_count, 10) || 0;
@@ -307,22 +322,11 @@ function renderCards(memories) {
 
         return `
             <article class="memory-card postcard-card" data-mem-idx="${idx}" data-memory-id="${Number(mem.id)}" data-author-id="${Number(mem.user_id)}" data-memory-title="${title}">
-                <div class="card-image-wrap" style="cursor:pointer;">
-                    <img src="${escapeHtml(mem.cover_photo || 'css/bg.jpg')}" alt="${title}">
-                    <div class="postcard-img-scrim"></div>
-                    <span class="card-rating-badge" title="Rated ${rating} out of 5">
-                        ${badgeStars} <span class="rating-num">${rating}.0</span>
-                    </span>
-                    ${photoCountBadge}
-                    <span class="postcard-author-pill" title="Shared by ${author}">
-                        <span class="author-chip-avatar">${authorInitial}</span>
-                        <span class="author-chip-name">${author}</span>
-                        ${followingBadge}
-                    </span>
+                <div class="card-image-wrap">
+                    <img src="${escapeHtml(mem.cover_photo || 'css/bg.jpg')}" alt="${title}" loading="lazy">
+                    ${reportRowHtml}
                 </div>
                 <div class="card-body">
-                    <h3 class="card-title" title="${title}">${title}</h3>
-
                     <div class="postcard-meta-line">
                         <span class="postcard-location" title="${location}">
                             ${pinSvg}
@@ -330,13 +334,18 @@ function renderCards(memories) {
                         </span>
                         <span class="postcard-dot">&bull;</span>
                         <span class="postcard-date">${formatShortDate(mem.visit_date)}</span>
+                        <span class="postcard-rating" title="Rated ${rating} out of 5">★ ${rating}.0</span>
                     </div>
 
+                    <h3 class="card-title" role="button" tabindex="0" title="${title}">${title}</h3>
                     <p class="card-excerpt">${escapeHtml(mem.story)}</p>
-                    <div class="card-tags">${tagsHtml}</div>
 
                     <div class="community-card-footer">
-                        <button type="button" class="btn-read-more">Read Story →</button>
+                        <span class="postcard-author-pill" role="link" tabindex="0" title="Shared by ${author}">
+                            <span class="author-chip-avatar">${authorInitial}</span>
+                            <span class="author-chip-name">${author}</span>
+                            ${followingBadge}
+                        </span>
                         <div class="community-card-actions">
                             <button type="button" class="card-social-pill social-action-btn reaction-btn js-reaction-btn ${reactedClass}" data-memory-id="${Number(mem.id)}" aria-label="Like story">
                                 ${heartSvg}
@@ -348,7 +357,6 @@ function renderCards(memories) {
                             </button>
                         </div>
                     </div>
-                    ${reportRowHtml}
                 </div>
             </article>
         `;
@@ -358,15 +366,25 @@ function renderCards(memories) {
         const idx = parseInt(card.dataset.memIdx, 10);
         const mem = memories[idx];
         if (!mem) return;
-        card.querySelector('.postcard-author-pill')?.addEventListener('click', (e) => {
-            e.stopPropagation();
+
+        const openStory = () => openCommunityStoryModal(mem);
+        const goToAuthor = () => {
             const authorId = parseInt(mem.user_id, 10);
-            if (authorId > 0) {
-                window.location.href = `public_profile.php?id=${authorId}`;
-            }
+            if (authorId > 0) window.location.href = `public_profile.php?id=${authorId}`;
+        };
+
+        const author = card.querySelector('.postcard-author-pill');
+        author?.addEventListener('click', (e) => { e.stopPropagation(); goToAuthor(); });
+        author?.addEventListener('keydown', (e) => { if (e.key === 'Enter') goToAuthor(); });
+
+        const titleEl = card.querySelector('.card-title');
+        titleEl?.addEventListener('click', openStory);
+        titleEl?.addEventListener('keydown', (e) => { if (e.key === 'Enter') openStory(); });
+
+        card.querySelector('.card-image-wrap')?.addEventListener('click', (e) => {
+            if (e.target.closest('.community-card-report-row')) return;
+            openStory();
         });
-        card.querySelector('.btn-read-more')?.addEventListener('click', () => openCommunityStoryModal(mem));
-        card.querySelector('.card-image-wrap')?.addEventListener('click', () => openCommunityStoryModal(mem));
     });
 }
 
@@ -396,6 +414,12 @@ function applyFilters() {
         }
         return new Date(b.visit_date || 0) - new Date(a.visit_date || 0);
     });
+
+    /* NEW: "Showing X of Y stories" line */
+    const countEl = document.getElementById('communityResultCount');
+    if (countEl) {
+        countEl.innerHTML = `Showing <strong>${filtered.length}</strong> of ${allPublicMemories.length} stories`;
+    }
 
     renderCards(filtered);
     renderMapPins(filtered);
@@ -508,9 +532,31 @@ function setupCommunityCustomVibes() {
     });
 }
 
+/* NEW: replace skeletons with a clear message if loading fails */
+function showFeedError() {
+    const grid = document.getElementById('communityGrid');
+    if (!grid) return;
+    grid.setAttribute('aria-busy', 'false');
+    grid.innerHTML = '<p class="community-loading-msg">Could not load stories. Refresh the page to try again.</p>';
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     initCommunityMap();
     setupCommunityCustomVibes();
+
+    // Hovering a story card enlarges its pin on the map
+    const gridEl = document.getElementById('communityGrid');
+    let hotId = null;
+    const setHot = (id) => {
+        if (id === hotId) return;
+        if (hotId) setPinHot(hotId, false);
+        hotId = id;
+        if (hotId) setPinHot(hotId, true);
+    };
+    gridEl?.addEventListener('mouseover', (e) => setHot(e.target.closest('.postcard-card')?.dataset.memoryId || null));
+    gridEl?.addEventListener('mouseleave', () => setHot(null));
+    gridEl?.addEventListener('focusin', (e) => setHot(e.target.closest('.postcard-card')?.dataset.memoryId || null));
+    gridEl?.addEventListener('focusout', () => setHot(null));
 
     document.getElementById('communitySearch')?.addEventListener('input', (e) => {
         searchTerm = e.target.value.trim().toLowerCase();
@@ -544,8 +590,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             window.allPublicMemories = allPublicMemories;
             updateCommunityStats(allPublicMemories);
             applyFilters();
+        } else {
+            showFeedError();
         }
     } catch (err) {
         console.error('Failed to load community feed:', err);
+        showFeedError();
     }
 });
