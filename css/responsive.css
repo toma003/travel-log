@@ -237,6 +237,134 @@ canvas {
         white-space: nowrap !important;
     }
 
+    /* --- Login & Registration Split Layout (Compact Photo Header + Form) --- */
+    .auth-wrapper,
+    .auth-container,
+    .login-container,
+    .register-container,
+    .auth-split,
+    .auth-layout,
+    body:has(input[type="password"]) > div:first-of-type {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 100dvh !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    .auth-left,
+    .auth-visual,
+    .auth-banner,
+    .auth-hero-panel,
+    .auth-side-image,
+    body:has(input[type="password"]) > div:first-of-type > div:first-of-type {
+        position: relative !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 165px !important;
+        max-height: 190px !important;
+        padding: 1.1rem 1rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        overflow: hidden !important;
+        flex-shrink: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .auth-left img,
+    .auth-visual img,
+    .auth-banner img,
+    .auth-hero-panel img,
+    .auth-side-image img,
+    body:has(input[type="password"]) > div:first-of-type > div:first-of-type img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    .auth-left *,
+    .auth-visual *,
+    .auth-banner *,
+    .auth-hero-panel *,
+    .auth-side-image *,
+    body:has(input[type="password"]) > div:first-of-type > div:first-of-type * {
+        text-align: center !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .auth-left h1,
+    .auth-visual h1,
+    .auth-banner h1,
+    .auth-hero-panel h1,
+    .auth-left h2,
+    .auth-visual h2,
+    .auth-banner h2,
+    .auth-hero-panel h2,
+    body:has(input[type="password"]) > div:first-of-type > div:first-of-type h1,
+    body:has(input[type="password"]) > div:first-of-type > div:first-of-type h2 {
+        font-size: 1.45rem !important;
+        line-height: 1.18 !important;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .auth-left p,
+    .auth-visual p,
+    .auth-banner p,
+    .auth-hero-panel p,
+    body:has(input[type="password"]) > div:first-of-type > div:first-of-type p {
+        font-size: 0.78rem !important;
+        line-height: 1.35 !important;
+        max-width: 310px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .auth-left ul,
+    .auth-visual ul,
+    .auth-banner ul,
+    .auth-hero-panel ul,
+    body:has(input[type="password"]) > div:first-of-type > div:first-of-type ul,
+    body:has(input[type="password"]) > div:first-of-type > div:first-of-type > div:last-child:not(:only-child) {
+        display: none !important;
+    }
+
+    .auth-right,
+    .auth-form-panel,
+    .auth-form-side,
+    .login-card,
+    .register-card,
+    body:has(input[type="password"]) > div:first-of-type > div:last-of-type {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: 1.35rem 1.15rem 2rem !important;
+        box-sizing: border-box !important;
+    }
+
+    .auth-right h2,
+    .auth-form-panel h2,
+    .login-card h2,
+    .register-card h2 {
+        font-size: 1.65rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .auth-right input,
+    .auth-form-panel input,
+    .auth-right select,
+    .auth-form-panel select,
+    .auth-right button,
+    .auth-form-panel button {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
     /* --- My Journal (dashboard.php) Mobile Layout --- */
     .community-shell,
     .dashboard-shell,
@@ -439,7 +567,23 @@ canvas {
     .memories-grid,
     .dashboard-grid {
         grid-template-columns: 1fr !important;
-        gap: 1.15rem !important;
+        gap: 0.85rem !important;
+    }
+
+    .community-card,
+    .memory-card,
+    .story-card,
+    .post-card {
+        border-radius: 14px !important;
+    }
+
+    .community-card img,
+    .memory-card img,
+    .story-card img,
+    .post-card img {
+        width: 100% !important;
+        height: 175px !important;
+        object-fit: cover !important;
     }
 
     .pub-stats-grid {
@@ -515,6 +659,23 @@ canvas {
 
     .pub-stat-val {
         font-size: 1.65rem !important;
+    }
+
+    .auth-left,
+    .auth-visual,
+    .auth-banner,
+    .auth-hero-panel,
+    .auth-side-image,
+    body:has(input[type="password"]) > div:first-of-type > div:first-of-type {
+        min-height: 150px !important;
+        max-height: 168px !important;
+    }
+
+    .community-card img,
+    .memory-card img,
+    .story-card img,
+    .post-card img {
+        height: 155px !important;
     }
 
     .community-card-footer {
